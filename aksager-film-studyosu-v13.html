@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aksager Film Stüdyosu</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: #121722;
+      --card-2: #192030;
+      --text: #f5f7fb;
+      --muted: #9ca6b8;
+      --accent: #e11d48;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --border: #252e42;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; }
+    header {
+      background: rgba(11, 14, 21, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--accent), #9f1239);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+    .sync-pill {
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    nav { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; scrollbar-width: thin; }
+    .tab-btn, .adm-tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active, .adm-tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .notif-dot {
+      display: inline-block;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 5px;
+    }
+    .adm-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .adm-section { display: none; }
+    .adm-section.active { display: block; }
+    main { max-width: 1020px; margin: 0 auto; padding: 18px 14px 70px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+    }
+    .hero-banner {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      background: #0e131d;
+    }
+    .hero-banner img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.55) contrast(1.06);
+    }
+    .hero-overlay {
+      position: relative;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(10,13,20,0.35) 0%, rgba(10,13,20,0.92) 100%);
+      margin-top: -120px;
+    }
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .studio-shot {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .studio-shot img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+    }
+    .studio-shot .cap {
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .actor-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .photos-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #090b0f;
+      padding: 4px;
+    }
+    .photos-pair img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 9px;
+      background: #141822;
+      display: block;
+    }
+    .actor-body { padding: 13px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .badge-ok { background: rgba(22, 163, 74, 0.2); color: #4ade80; }
+    .badge-warn { background: rgba(217, 119, 6, 0.2); color: #fbbf24; }
+    label { display: block; margin: 10px 0 5px; font-weight: 600; font-size: 0.9rem; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    button.btn {
+      margin-top: 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.btn-ok { background: var(--ok); margin-right: 6px; }
+    button.btn-del { background: #dc2626; }
+    button.btn-sec { background: var(--card-2); border: 1px solid var(--border); }
+    .alert {
+      padding: 11px 13px;
+      border-radius: 10px;
+      margin-top: 10px;
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(22, 163, 74, 0.4);
+      color: #bbf7d0;
+    }
+    .notif-banner {
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      color: #ffe4e6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .warn-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      margin-top: 10px;
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid rgba(217, 119, 6, 0.4);
+      color: #fde68a;
+    }
+    .item-row {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .kpi strong { display: block; font-size: 1.35rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    @media (max-width: 680px) {
+      .two-col, .gallery-strip { grid-template-columns: 1fr; }
+      .hero-banner img { height: 220px; }
+      .hero-overlay { margin-top: -85px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-row">
+      <div class="brand">
+        <span class="logo-badge">AF</span>
+        <span>Aksager Film Stüdyosu</span>
+      </div>
+      <div class="sync-pill" id="syncStatus">Kayıt Sistemi Hazır</div>
+    </div>
+    <nav id="navTabs">
+      <button class="tab-btn active" data-tab="home">Ana Sayfa</button>
+      <button class="tab-btn" data-tab="acting">Oyunculuk Başvurusu Yap</button>
+      <button class="tab-btn" data-tab="login">Oyuncu Girişi</button>
+      <button class="tab-btn" data-tab="actors">Oyuncularımız</button>
+      <button class="tab-btn" data-tab="about">Hakkımızda</button>
+      <button class="tab-btn" data-tab="projects">Projelerimiz</button>
+      <button class="tab-btn" data-tab="contact">İletişim</button>
+      <button class="tab-btn" data-tab="admin" id="adminNavBtn">Yönetici Girişi <span class="notif-dot" id="adminNotifBadge" style="display:none;">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ANA SAYFA -->
+    <section id="home" class="section active">
+      <div class="hero-banner">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=75" alt="Sinema ve film kamerası seti" />
+        <div class="hero-overlay">
+          <span class="badge badge-ok">Aksager Çekim Stüdyosu • Aksager1</span>
+          <h1 style="margin-bottom:6px;">Aksager Film Stüdyosu</h1>
+          <p class="muted" style="margin-bottom:12px;">
+            Kurucu &amp; Yapımcı: <strong>Muhammed Akif Giyik (Akif)</strong> • Palandöken, Erzurum. Genç yetenekler, kamera arkası çekimler, oyunculuk başvuruları ve stüdyo projeleri tek yerde.
+          </p>
+          <button class="btn" onclick="openTab('acting')">Oyunculuk Başvurusu Yap</button>
+          <button class="btn btn-sec" onclick="openTab('login')">Oyuncu Girişi</button>
+          <button class="btn btn-sec" onclick="openTab('projects')">Projelerimiz</button>
+          <div class="meta-tags">
+            <span class="tag">Aksager Çekim Stüdyosu</span>
+            <span class="tag">Aksager1</span>
+            <span class="tag">Aksager Gar Yarış Simülatörü 1</span>
+            <span class="tag">Palandöken / Erzurum</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Set &amp; Kamera Arkası Görselleri</h2>
+        <p class="muted">Film kamerası, set ışıkları ve stüdyo çekim atmosferi.</p>
+        <div class="gallery-strip">
+          <div class="studio-shot">
+            <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=700&q=70" alt="Sinema kamerası ve objektif" />
+            <div class="cap">Sinema Kamerası &amp; Lens</div>
+          </div>
+          <div class="studio-shot">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="Film çekim sahnesi ve spot ışıkları" />
+            <div class="cap">Sahne &amp; Set Aydınlatması</div>
+          </div>
+          <div class="studio-shot">
+            <img src="https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?auto=format&fit=crop&w=700&q=70" alt="Kurgu ve prodüksiyon masası" />
+            <div class="cap">Kurgu &amp; Yapım Stüdyosu</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><strong id="kpiApproved">0</strong><span class="muted">Onaylı Oyuncu</span></div>
+        <div class="kpi"><strong id="kpiPending">0</strong><span class="muted">Bekleyen Başvuru</span></div>
+        <div class="kpi"><strong id="kpiProjects">0</strong><span class="muted">Proje &amp; İçerik</span></div>
+      </div>
+
+      <div class="card">
+        <h2>Duyuru &amp; Kadro Alanı</h2>
+        <div id="homeFeed"></div>
+      </div>
+    </section>
+
+    <!-- OYUNCULUK BAŞVURUSU -->
+    <section id="acting" class="section">
+      <div class="card">
+        <h2>Oyunculuk Başvurusu Yap</h2>
+        <p class="muted">Herkesin bilgisi kendinde kalır; alanlarda otomatik doldurma veya önceden kayıtlı kişisel bilgi önerisi yoktur. Kendi bilgilerini elle yaz ve 2 fotoğrafını yükle.</p>
+        <form id="actingApplyForm" autocomplete="off">
+          <label>Ad Soyad</label>
+          <input type="text" id="actName" required autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Adını ve soyadını yaz" />
+          <label>TC Kimlik No</label>
+          <input type="text" id="actTc" maxlength="11" pattern="[0-9]{11}" inputmode="numeric" required autocomplete="off" autocorrect="off" spellcheck="false" placeholder="11 haneli TC Kimlik No" />
+          <label>E-posta Adresi</label>
+          <input type="email" id="actEmail" required autocomplete="off" autocorrect="off" spellcheck="false" placeholder="E-posta adresini yaz" />
+          <label>Yaş</label>
+          <input type="number" id="actAge" min="5" max="90" required autocomplete="off" placeholder="Yaşını yaz" />
+          <label>Şehir / Bölge</label>
+          <input type="text" id="actCity" required autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Şehir / bölge yaz" />
+          <label>Telefon / İletişim</label>
+          <input type="text" id="actPhone" required autocomplete="off" autocorrect="off" spellcheck="false" placeholder="İletişim numarası" />
+          <label>Fotoğraf 1 (Kamera / Portre)</label>
+          <input type="file" id="actPhoto1" accept="image/*" required />
+          <label>Fotoğraf 2 (Kamera / Tam Boy veya Sahne)</label>
+          <input type="file" id="actPhoto2" accept="image/*" required />
+          <label>Kısa Tanıtım / Yetenekler</label>
+          <textarea id="actBio" rows="3" autocomplete="off" spellcheck="false" placeholder="Dram, komedi, aksiyon, sahne, seslendirme vb."></textarea>
+          <button class="btn" type="submit">Oyunculuk Başvurusunu Gönder</button>
+        </form>
+        <div id="actApplyMsg"></div>
+      </div>
+    </section>
+
+    <!-- OYUNCU GİRİŞİ -->
+    <section id="login" class="section">
+      <div class="card">
+        <h2>Oyuncu Girişi</h2>
+        <p class="muted">Ad Soyad (veya Oyuncu No) ile yönetici tarafından verilen şifreni gir.</p>
+        <form id="actorLoginForm" autocomplete="off">
+          <label>Ad Soyad veya Oyuncu No</label>
+          <input type="text" id="loginActorName" required autocomplete="off" placeholder="Ad Soyad veya AKS-001" />
+          <label>Şifre</label>
+          <input type="password" id="loginActorPass" required autocomplete="new-password" placeholder="Yöneticinin verdiği şifre" />
+          <button class="btn" type="submit">Giriş Yap</button>
+        </form>
+        <div id="actorPortal"></div>
+      </div>
+    </section>
+
+    <!-- OYUNCULARIMIZ -->
+    <section id="actors" class="section">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2>Oyuncularımız</h2>
+            <p class="muted" style="margin-bottom:0;">Bu sekmede yalnızca onaylanan oyuncuların <strong>Adı Soyadı</strong>, <strong>Oyunculuk Numarası</strong> ve <strong>Fotoğrafları</strong> paylaşılır.</p>
+          </div>
+          <button class="btn btn-sec" style="margin-top:0;" onclick="refreshView()">Şimdi Yenile</button>
+        </div>
+        <div id="actorsList" class="grid" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- HAKKIMIZDA -->
+    <section id="about" class="section">
+      <div class="card">
+        <h2>Hakkımızda</h2>
+        <div class="gallery-strip" style="margin-bottom:14px;">
+          <div class="studio-shot">
+            <img src="https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?auto=format&fit=crop&w=700&q=70" alt="Stüdyo çekim ve prodüksiyon" />
+            <div class="cap">Aksager Çekim Stüdyosu</div>
+          </div>
+          <div class="studio-shot">
+            <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=700&q=70" alt="Kamera ekipmanları" />
+            <div class="cap">Kamera &amp; Görsel Prodüksiyon</div>
+          </div>
+          <div class="studio-shot">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=70" alt="Sinema ve oyunculuk" />
+            <div class="cap">Oyunculuk &amp; Sahne Çalışmaları</div>
+          </div>
+        </div>
+        <div id="aboutContent">
+          <p><strong>Aksager Film Stüdyosu</strong> (Aksager Çekim Stüdyosu / Aksager1), genç yetenekleri, oyuncuları, kameramanları ve içerik üreticilerini bir araya getiren bağımsız yapım ve oyunculuk stüdyosudur. Kurucu ve yapımcı: <strong>Muhammed Akif Giyik</strong> (Palandöken, Erzurum).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJELERİMİZ -->
+    <section id="projects" class="section">
+      <div class="card">
+        <h2>Projelerimiz</h2>
+        <p class="muted">Stüdyo yapımları, ders videoları, duyurular ve kamera/proje görselleri.</p>
+        <div class="grid" style="margin-bottom:16px;">
+          <div class="actor-card">
+            <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=700&q=70" alt="Aksager Çekim Stüdyosu Kamera" style="width:100%;height:155px;object-fit:cover;" />
+            <div class="actor-body">
+              <span class="badge badge-warn">Stüdyo &amp; Kamera</span>
+              <h3 style="margin-bottom:4px;">Aksager Çekim Stüdyosu &amp; Aksager1</h3>
+              <p class="muted" style="margin:0;">Kamera çekimleri, kısa sahne çalışmaları ve bağımsız video projeleri.</p>
+            </div>
+          </div>
+          <div class="actor-card">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="Sahne ve Yapım" style="width:100%;height:155px;object-fit:cover;" />
+            <div class="actor-body">
+              <span class="badge badge-ok">Yapım &amp; Oyunculuk</span>
+              <h3 style="margin-bottom:4px;">Oyunculuk Kadrosu &amp; Set Çalışmaları</h3>
+              <p class="muted" style="margin:0;">Onaylı oyuncularımız için ders videoları, duyurular ve proje iş teklifleri.</p>
+            </div>
+          </div>
+          <div class="actor-card">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=70" alt="Aksager Gar Yarış Simülatörü 1" style="width:100%;height:155px;object-fit:cover;" />
+            <div class="actor-body">
+              <span class="badge badge-warn">Dijital Proje</span>
+              <h3 style="margin-bottom:4px;">Aksager Gar Yarış Simülatörü 1</h3>
+              <p class="muted" style="margin:0;">Aksager ekosisteminin yarış simülatörü oyun projesi.</p>
+            </div>
+          </div>
+        </div>
+        <div id="projectsList" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="contact" class="section">
+      <div class="card">
+        <h2>İletişim</h2>
+        <div id="contactContent">
+          <p><strong>Telefon:</strong> 05350908410</p>
+          <p><strong>E-posta:</strong> aksagerstudio@gmail.com</p>
+          <p><strong>İkinci E-posta:</strong> aksagerstudio.hotmail@gmail.com</p>
+          <p><strong>Bölge:</strong> Palandöken / Erzurum</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- YÖNETİCİ PANELİ -->
+    <section id="admin" class="section">
+      <div class="card" id="adminLoginCard">
+        <h2>Yönetici Girişi</h2>
+        <p class="muted">Yönetici paneli, başvurular ve bildirimler yalnızca yetkili yönetici e-posta ve şifresiyle açılır. Başkaları giriş yapamaz.</p>
+        <form id="adminLoginForm" autocomplete="off">
+          <label>Yönetici E-posta</label>
+          <input type="email" id="adminEmail" required autocomplete="off" placeholder="Yönetici e-posta adresi" />
+          <label>Şifre</label>
+          <input type="password" id="adminPass" required autocomplete="new-password" placeholder="Yönetici şifresi" />
+          <button class="btn" type="submit">Yönetici Paneline Gir</button>
+        </form>
+        <div id="adminLoginErr" class="warn-box" style="display:none;"></div>
+      </div>
+
+      <div id="adminPanel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <div>
+              <h2>Yönetici Paneli</h2>
+              <span class="muted">Sadece yetkili yönetici oturumu açık. Başvurular, bildirimler ve tüm site ayarları burada.</span>
+            </div>
+            <div>
+              <button class="btn btn-sec" onclick="refreshView()">Başvuruları Yenile</button>
+              <button class="btn btn-sec" onclick="logoutAdmin()">Çıkış Yap</button>
+            </div>
+          </div>
+
+          <div id="adminLiveAlertBox"></div>
+
+          <div class="adm-nav" id="adminSubTabs">
+            <button type="button" class="adm-tab-btn active" data-adm-tab="admApps">Başvurular <span class="notif-dot" id="admTabPendingCount" style="display:none;">0</span></button>
+            <button type="button" class="adm-tab-btn" data-adm-tab="admOffers">İş Teklifleri</button>
+            <button type="button" class="adm-tab-btn" data-adm-tab="admProjects">Projeler &amp; Dersler</button>
+            <button type="button" class="adm-tab-btn" data-adm-tab="admAbout">Hakkında</button>
+            <button type="button" class="adm-tab-btn" data-adm-tab="admContact">İletişim</button>
+          </div>
+
+          <div id="admApps" class="adm-section active">
+            <h3>Gelen Oyunculuk Başvuruları &amp; Bildirimler</h3>
+            <div id="adminActingList"></div>
+          </div>
+
+          <div id="admOffers" class="adm-section">
+            <h3>Oyuncuya İş Teklifi Ver</h3>
+            <p class="muted">İş teklifi vereceğin oyuncuyu oyuncu numarası veya ad soyadı ile seç, teklif detayını yaz ve gönder.</p>
+            <form id="sendOfferForm" autocomplete="off">
+              <label>Oyuncu Seç (Oyuncu No - Ad Soyad)</label>
+              <select id="offerActorSelect" required></select>
+              <label>Teklif / Proje Başlığı</label>
+              <input type="text" id="offerTitle" required placeholder="Örn: Kısa Film Başrol Teklifi" />
+              <label>Teklif Detayı / Rol / Ücret / Tarih</label>
+              <textarea id="offerDesc" rows="3" required placeholder="Rol, çekim tarihi, set yeri ve teklif detaylarını yaz..."></textarea>
+              <button class="btn btn-ok" type="submit">İş Teklifini Gönder</button>
+            </form>
+            <div id="offerMsg"></div>
+            <h3 style="margin-top:20px;">Gönderilen İş Teklifleri</h3>
+            <div id="adminOffersList"></div>
+          </div>
+
+          <div id="admProjects" class="adm-section">
+            <h3>Yeni Proje / Ders Videosu / Duyuru Ekle</h3>
+            <form id="addProjectForm" autocomplete="off">
+              <label>Başlık</label>
+              <input type="text" id="projTitle" required placeholder="Proje veya ders başlığı" />
+              <label>Tür</label>
+              <select id="projType">
+                <option>Proje</option>
+                <option>Ders Videosu</option>
+                <option>Duyuru</option>
+              </select>
+              <label>Açıklama</label>
+              <textarea id="projDesc" rows="2" placeholder="Kısa açıklama"></textarea>
+              <label>Görsel veya Video Dosyası</label>
+              <input type="file" id="projFile" accept="image/*,video/*" />
+              <button class="btn" type="submit">Yayına Al</button>
+            </form>
+            <h3 style="margin-top:20px;">Yayındaki Projeler &amp; Dersler</h3>
+            <div id="adminProjectsList"></div>
+          </div>
+
+          <div id="admAbout" class="adm-section">
+            <h3>Hakkımızda Bölümünü Düzenle</h3>
+            <form id="saveAboutForm">
+              <label>Hakkımızda Metni</label>
+              <textarea id="editAboutText" rows="5" required></textarea>
+              <button class="btn btn-ok" type="submit">Hakkında Metnini Kaydet</button>
+            </form>
+            <div id="aboutMsg"></div>
+          </div>
+
+          <div id="admContact" class="adm-section">
+            <h3>İletişim Bilgilerini Düzenle</h3>
+            <form id="saveContactForm">
+              <label>Telefon</label>
+              <input type="text" id="editPhone" required />
+              <label>E-posta</label>
+              <input type="text" id="editEmail" required />
+              <label>İkinci E-posta</label>
+              <input type="text" id="editEmail2" />
+              <button class="btn btn-ok" type="submit">İletişim Bilgilerini Kaydet</button>
+            </form>
+            <div id="contactMsg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DB_URL = "https://aksager-film-studio-default-rtdb.firebaseio.com";
+    const ADMIN_EMAIL = "muhammedakifgiyik104@gmail.com";
+    const ADMIN_PASS = "AkifgykAkif";
+
+    const DEFAULT_SITE_INFO = {
+      about: "Aksager Film Stüdyosu (Aksager Çekim Stüdyosu / Aksager1), genç yetenekleri, oyuncuları, kameramanları ve içerik üreticilerini bir araya getiren bağımsız yapım ve oyunculuk stüdyosudur. Kurucu ve yapımcı: Muhammed Akif Giyik (Palandöken, Erzurum).",
+      phone: "05350908410",
+      email: "aksagerstudio@gmail.com",
+      email2: "aksagerstudio.hotmail@gmail.com"
+    };
+
+    const STORAGE_KEY = "aksager_studio_v12_data";
+
+    let state = {
+      actingApps: [],
+      projects: [],
+      offers: [],
+      siteInfo: { ...DEFAULT_SITE_INFO }
+    };
+    let isAdminLoggedIn = false;
+    let isSaving = false;
+    let cloudAvailable = null;
+    let knownPendingCount = null;
+
+    function normText(v) {
+      return (v || "").toString().trim().replace(/\s+/g, " ").toLocaleLowerCase("tr-TR");
+    }
+
+    function asArray(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) return val.filter(Boolean);
+      if (typeof val === "object") return Object.values(val).filter(Boolean);
+      return [];
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = {
+            actingApps: asArray(parsed.actingApps),
+            projects: asArray(parsed.projects),
+            offers: asArray(parsed.offers),
+            siteInfo: { ...DEFAULT_SITE_INFO, ...(parsed.siteInfo || {}) }
+          };
+        }
+      } catch (_) {}
+    }
+
+    function playNotificationTone() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+      } catch (_) {}
+    }
+
+    function openTab(tabId) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add("active");
+      const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (btn) btn.classList.add("active");
+      syncData();
+    }
+
+    function openAdminSubTab(subTabId) {
+      document.querySelectorAll(".adm-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".adm-tab-btn").forEach(b => b.classList.remove("active"));
+      const target = document.getElementById(subTabId);
+      if (target) target.classList.add("active");
+      const btn = document.querySelector(`.adm-tab-btn[data-adm-tab="${subTabId}"]`);
+      if (btn) btn.classList.add("active");
+      syncData();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => openTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".adm-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => openAdminSubTab(btn.dataset.admTab));
+    });
+
+    function fileToCompressedDataUrl(file, maxWidth = 480, quality = 0.55) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+        if (file.type.startsWith("video/")) {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function cloudGet(nodeName) {
+      if (cloudAvailable === false) return null;
+      const sep = DB_URL.includes("?") ? "&" : "?";
+      const res = await fetch(`${DB_URL}/${nodeName}.json${sep}_t=${Date.now()}`, {
+        cache: "no-store"
+      });
+      if (res.status === 404) {
+        return null;
+      }
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      cloudAvailable = true;
+      return await res.json();
+    }
+
+    async function cloudPut(nodeName, payload) {
+      if (cloudAvailable === false) return false;
+      const res = await fetch(`${DB_URL}/${nodeName}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.status === 404 || res.status === 401 || res.status === 403) {
+        cloudAvailable = false;
+        return false;
+      }
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      cloudAvailable = true;
+      return true;
+    }
+
+    async function syncData() {
+      if (isSaving) return;
+      const activeEl = document.activeElement;
+      if (
+        activeEl &&
+        activeEl.closest &&
+        activeEl.closest("#adminActingList") &&
+        (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA")
+      ) {
+        return;
+      }
+      loadLocal();
+      const statusEl = document.getElementById("syncStatus");
+
+      if (cloudAvailable === false) {
+        statusEl.textContent = "Yerel Kayıt Aktif";
+        statusEl.style.color = "#4ade80";
+        renderAll();
+        return;
+      }
+
+      try {
+        const [appsRaw, projsRaw, offersRaw, infoRaw] = await Promise.all([
+          cloudGet("actingApps"),
+          cloudGet("projects"),
+          cloudGet("offers"),
+          cloudGet("siteInfo")
+        ]);
+
+        const appsArr = asArray(appsRaw);
+        const projsArr = asArray(projsRaw);
+        const offersArr = asArray(offersRaw);
+        const infoObj = infoRaw && typeof infoRaw === "object" ? { ...DEFAULT_SITE_INFO, ...infoRaw } : { ...DEFAULT_SITE_INFO };
+
+        if (appsArr.length || projsArr.length || offersArr.length || infoRaw) {
+          state = {
+            actingApps: appsArr.length ? appsArr : state.actingApps,
+            projects: projsArr.length ? projsArr : state.projects,
+            offers: offersArr.length ? offersArr : state.offers,
+            siteInfo: infoObj
+          };
+          saveLocal();
+        }
+
+        const currentPending = state.actingApps.filter(a => a.status === "Bekliyor").length;
+        if (isAdminLoggedIn && knownPendingCount !== null && currentPending > knownPendingCount) {
+          playNotificationTone();
+        }
+        knownPendingCount = currentPending;
+
+        statusEl.textContent = cloudAvailable === true ? "Senkron Aktif" : "Yerel Kayıt Aktif";
+        statusEl.style.color = "#4ade80";
+      } catch (_) {
+        statusEl.textContent = "Yerel Kayıt Aktif";
+        statusEl.style.color = "#4ade80";
+      }
+      renderAll();
+    }
+
+    async function refreshView() {
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "Yenileniyor...";
+      statusEl.style.color = "#fbbf24";
+      await syncData();
+    }
+
+    async function persistAll() {
+      saveLocal();
+      if (cloudAvailable !== false) {
+        try {
+          const ok = await cloudPut("actingApps", state.actingApps);
+          if (ok) {
+            await Promise.all([
+              cloudPut("projects", state.projects),
+              cloudPut("offers", state.offers),
+              cloudPut("siteInfo", state.siteInfo)
+            ]);
+          }
+        } catch (_) {}
+      }
+    }
+
+    document.getElementById("actingApplyForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const tcVal = document.getElementById("actTc").value.trim();
+      if (!/^[0-9]{11}$/.test(tcVal)) {
+        alert("Lütfen 11 haneli geçerli bir TC Kimlik No gir.");
+        return;
+      }
+
+      isSaving = true;
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "Başvuru Kaydediliyor...";
+      statusEl.style.color = "#fbbf24";
+
+      try {
+        const f1 = document.getElementById("actPhoto1").files[0];
+        const f2 = document.getElementById("actPhoto2").files[0];
+        const photo1 = await fileToCompressedDataUrl(f1);
+        const photo2 = await fileToCompressedDataUrl(f2);
+
+        const newApp = {
+          id: Date.now().toString(),
+          name: document.getElementById("actName").value.trim(),
+          tc: tcVal,
+          email: document.getElementById("actEmail").value.trim(),
+          age: document.getElementById("actAge").value.trim(),
+          city: document.getElementById("actCity").value.trim(),
+          phone: document.getElementById("actPhone").value.trim(),
+          actorCode: "",
+          pass: "",
+          bio: document.getElementById("actBio").value.trim(),
+          photo1,
+          photo2,
+          status: "Bekliyor",
+          createdAt: new Date().toLocaleString("tr-TR")
+        };
+
+        state.actingApps = [newApp, ...state.actingApps];
+        await persistAll();
+
+        e.target.reset();
+        document.getElementById("actApplyMsg").innerHTML = `<div class="alert">Başvurunuz hatasız şekilde kaydedildi ve yönetici paneline bildirim olarak iletildi! Yönetici onaylayıp oyuncu numaranızı ve şifrenizi verdiğinde Oyuncu Girişi yapabilirsiniz.</div>`;
+        statusEl.textContent = "Başvuru Kaydedildi";
+        statusEl.style.color = "#4ade80";
+      } catch (err) {
+        alert("Başvuru kaydedilirken sorun oluştu: " + err.message);
+        statusEl.textContent = "Kayıt Uyarısı";
+        statusEl.style.color = "#fbbf24";
+      } finally {
+        isSaving = false;
+        renderAll();
+      }
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPass").value.trim();
+      const errBox = document.getElementById("adminLoginErr");
+      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+        isAdminLoggedIn = true;
+        errBox.style.display = "none";
+        errBox.textContent = "";
+        document.getElementById("adminLoginCard").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        await syncData();
+        document.getElementById("editAboutText").value = state.siteInfo.about || "";
+        document.getElementById("editPhone").value = state.siteInfo.phone || "";
+        document.getElementById("editEmail").value = state.siteInfo.email || "";
+        document.getElementById("editEmail2").value = state.siteInfo.email2 || "";
+      } else {
+        errBox.style.display = "block";
+        errBox.textContent = "Yetkisiz giriş denemesi: Yönetici e-posta veya şifre hatalı.";
+      }
+    });
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      document.getElementById("adminLoginCard").style.display = "block";
+      document.getElementById("adminPanel").style.display = "none";
+    }
+
+    function draftActorField(id, field, val) {
+      state.actingApps = state.actingApps.map(x =>
+        x.id === id ? { ...x, [field]: val } : x
+      );
+      saveLocal();
+    }
+
+    async function assignActorCodePassAndApprove(id, idx) {
+      const item = state.actingApps.find(x => x.id === id);
+      if (!item) return;
+      const codeEl = document.getElementById(`codeInput_${id}`);
+      const passEl = document.getElementById(`passInput_${id}`);
+      const givenCode = (codeEl ? codeEl.value : (item.actorCode || "")).trim();
+      const givenPass = (passEl ? passEl.value : (item.pass || "")).trim();
+      if (!givenPass) {
+        alert("Lütfen bu oyuncu için vereceğin giriş şifresini yaz.");
+        return;
+      }
+
+      isSaving = true;
+      try {
+        state.actingApps = state.actingApps.map(x =>
+          x.id === id ? { ...x, actorCode: givenCode, pass: givenPass, status: "Onaylandı" } : x
+        );
+        await persistAll();
+        alert(`${item.name}${givenCode ? " (" + givenCode + ")" : ""} onaylandı ve Oyuncularımız sekmesinde paylaşıldı!`);
+      } finally {
+        isSaving = false;
+        renderAll();
+      }
+    }
+
+    async function setActingStatus(id, newStatus) {
+      isSaving = true;
+      try {
+        state.actingApps = state.actingApps.map(x =>
+          x.id === id ? { ...x, status: newStatus } : x
+        );
+        await persistAll();
+      } finally {
+        isSaving = false;
+        renderAll();
+      }
+    }
+
+    async function deleteActing(id) {
+      isSaving = true;
+      try {
+        state.actingApps = state.actingApps.filter(x => x.id !== id);
+        await persistAll();
+      } finally {
+        isSaving = false;
+        renderAll();
+      }
+    }
+
+    document.getElementById("sendOfferForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const actorId = document.getElementById("offerActorSelect").value;
+      const actor = state.actingApps.find(a => a.id === actorId);
+      if (!actor) {
+        alert("Lütfen bir oyuncu seç.");
+        return;
+      }
+      isSaving = true;
+      try {
+        const newOffer = {
+          id: Date.now().toString(),
+          actorId: actor.id,
+          actorName: actor.name,
+          actorCode: actor.actorCode || "",
+          title: document.getElementById("offerTitle").value.trim(),
+          desc: document.getElementById("offerDesc").value.trim(),
+          createdAt: new Date().toLocaleString("tr-TR")
+        };
+        state.offers = [newOffer, ...state.offers];
+        await persistAll();
+        e.target.reset();
+        document.getElementById("offerMsg").innerHTML = `<div class="alert"><strong>${actor.name}</strong> (${actor.actorCode || "Oyuncu"}) için iş teklifi gönderildi.</div>`;
+      } finally {
+        isSaving = false;
+        renderAll();
+      }
+    });
+
+    async function deleteOffer(id) {
+      isSaving = true;
+      try {
+        state.offers = state.offers.filter(o => o.id !== id);
+        await persistAll();
+      } finally {
+        isSaving = false;
+        renderAll();
+      }
+    }
+
+    document.getElementById("addProjectForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      isSaving = true;
+      try {
+        const file = document.getElementById("projFile").files[0];
+        const mediaUrl = file ? await fileToCompressedDataUrl(file, 720, 0.65) : "";
+        const isVideo = file ? file.type.startsWith("video/") : false;
+
+        const newProj = {
+          id: Date.now().toString(),
+          title: document.getElementById("projTitle").value.trim(),
+          type: document.getElementById("projType").value,
+          desc: document.getElementById("projDesc").value.trim(),
+          mediaUrl,
+          isVideo,
+          createdAt: new Date().toLocaleString("tr-TR")
+        };
+        state.projects = [newProj, ...state.projects];
+        await persistAll();
+        e.target.reset();
+      } finally {
+        isSaving = false;
+        renderAll();
+      }
+    });
+
+    async function deleteProject(id) {
+      isSaving = true;
+      try {
+        state.projects = state.projects.filter(p => p.id !== id);
+        await persistAll();
+      } finally {
+        isSaving = false;
+        renderAll();
+      }
+    }
+
+    document.getElementById("saveAboutForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      isSaving = true;
+      try {
+        state.siteInfo = {
+          ...state.siteInfo,
+          about: document.getElementById("editAboutText").value.trim()
+        };
+        await persistAll();
+        document.getElementById("aboutMsg").innerHTML = `<div class="alert">Hakkımızda bölümü güncellendi.</div>`;
+      } finally {
+        isSaving = false;
+        renderAll();
+      }
+    });
+
+    document.getElementById("saveContactForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      isSaving = true;
+      try {
+        state.siteInfo = {
+          ...state.siteInfo,
+          phone: document.getElementById("editPhone").value.trim(),
+          email: document.getElementById("editEmail").value.trim(),
+          email2: document.getElementById("editEmail2").value.trim()
+        };
+        await persistAll();
+        document.getElementById("contactMsg").innerHTML = `<div class="alert">İletişim bilgileri güncellendi.</div>`;
+      } finally {
+        isSaving = false;
+        renderAll();
+      }
+    });
+
+    document.getElementById("actorLoginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      await syncData();
+      const idVal = normText(document.getElementById("loginActorName").value);
+      const passVal = (document.getElementById("loginActorPass").value || "").trim();
+      const actor = state.actingApps.find(
+        a => (normText(a.name) === idVal || normText(a.actorCode) === idVal) &&
+             a.pass && (a.pass || "").trim() === passVal
+      );
+      const portal = document.getElementById("actorPortal");
+      if (!actor) {
+        portal.innerHTML = `<div class="warn-box">Ad Soyad / Oyuncu No veya şifre eşleşmedi. Yöneticinin verdiği bilgileri kontrol et.</div>`;
+        return;
+      }
+      if (actor.status !== "Onaylandı") {
+        portal.innerHTML = `<div class="warn-box">Kaydın bulundu ancak başvuru durumun şu an <strong>${actor.status}</strong>. Yönetici onayladığında oyuncu paneli açılır.</div>`;
+        return;
+      }
+      const myOffers = state.offers.filter(
+        o => o.actorId === actor.id || normText(o.actorName) === normText(actor.name)
+      );
+      const lessons = state.projects.filter(p => p.type === "Ders Videosu" || p.type === "Duyuru");
+      portal.innerHTML = `
+        <div class="alert">Hoş geldin <strong>${actor.name}</strong> (${actor.actorCode || "Oyuncu"})! Oyuncu panelin açık.</div>
+        <div class="card" style="margin-top:12px;">
+          <h3>Sana Gelen İş Teklifleri</h3>
+          ${myOffers.length ? myOffers.map(o => `
+            <div class="item-row">
+              <span class="badge badge-ok">İş Teklifi</span>
+              <strong>${o.title}</strong>
+              <p style="margin:6px 0 0;">${o.desc || ""}</p>
+              <div class="muted" style="margin-top:4px;">${o.createdAt || ""}</div>
+            </div>
+          `).join("") : `<p class="muted">Henüz sana özel iş teklifi gönderilmemiş.</p>`}
+        </div>
+        <div class="card" style="margin-top:12px;">
+          <h3>Ders Videoları &amp; Duyurular</h3>
+          ${lessons.length ? lessons.map(l => `
+            <div class="item-row">
+              <strong>[${l.type}] ${l.title}</strong>
+              <p class="muted">${l.desc || ""}</p>
+              ${l.mediaUrl ? (l.isVideo ? `<video src="${l.mediaUrl}" controls style="max-width:100%;border-radius:8px;"></video>` : `<img src="${l.mediaUrl}" style="max-width:100%;border-radius:8px;" />`) : ""}
+            </div>
+          `).join("") : `<p class="muted">Henüz ders videosu veya duyuru eklenmemiş.</p>`}
+        </div>
+      `;
+    });
+
+    function renderAll() {
+      const approved = state.actingApps.filter(a => a.status === "Onaylandı");
+      const pendingApps = state.actingApps.filter(a => a.status === "Bekliyor");
+
+      document.getElementById("kpiApproved").textContent = approved.length;
+      document.getElementById("kpiPending").textContent = pendingApps.length;
+      document.getElementById("kpiProjects").textContent = state.projects.length + 3;
+
+      const navBadge = document.getElementById("adminNotifBadge");
+      const tabBadge = document.getElementById("admTabPendingCount");
+      if (pendingApps.length > 0) {
+        navBadge.style.display = "inline-block";
+        navBadge.textContent = pendingApps.length;
+        tabBadge.style.display = "inline-block";
+        tabBadge.textContent = pendingApps.length;
+      } else {
+        navBadge.style.display = "none";
+        tabBadge.style.display = "none";
+      }
+
+      document.getElementById("aboutContent").innerHTML = `<p>${state.siteInfo.about || ""}</p>`;
+      document.getElementById("contactContent").innerHTML = `
+        <p><strong>Telefon:</strong> ${state.siteInfo.phone || ""}</p>
+        <p><strong>E-posta:</strong> ${state.siteInfo.email || ""}</p>
+        <p><strong>İkinci E-posta:</strong> ${state.siteInfo.email2 || ""}</p>
+        <p><strong>Bölge:</strong> Palandöken / Erzurum</p>
+      `;
+
+      document.getElementById("homeFeed").innerHTML =
+        [...approved.map(a => `<div class="item-row"><span class="badge badge-ok">Onaylı Oyuncu ${a.actorCode ? "• " + a.actorCode : ""}</span> <strong>${a.name}</strong></div>`),
+         ...state.projects.slice(0, 6).map(p => `<div class="item-row"><span class="badge badge-warn">${p.type}</span> <strong>${p.title}</strong> — ${p.desc || ""}</div>`)
+        ].join("") || `<p class="muted">Henüz duyuru veya onaylı oyuncu paylaşılmadı.</p>`;
+
+      document.getElementById("actorsList").innerHTML = approved.length
+        ? approved.map(a => `
+            <div class="actor-card">
+              <div class="photos-pair">
+                <img src="${a.photo1 || ""}" alt="${a.name} foto 1" />
+                <img src="${a.photo2 || ""}" alt="${a.name} foto 2" />
+              </div>
+              <div class="actor-body">
+                <span class="badge badge-ok">${a.actorCode || "Onaylı Oyuncu"}</span>
+                <h3 style="margin-bottom:0;">${a.name}</h3>
+              </div>
+            </div>
+          `).join("")
+        : `<p class="muted">Henüz onaylanan oyuncu bulunmuyor.</p>`;
+
+      document.getElementById("projectsList").innerHTML = state.projects.length
+        ? state.projects.map(p => `
+            <div class="actor-card">
+              ${p.mediaUrl ? (p.isVideo
+                ? `<video src="${p.mediaUrl}" controls style="width:100%;height:170px;object-fit:cover;"></video>`
+                : `<img src="${p.mediaUrl}" style="width:100%;height:170px;object-fit:cover;" />`) : ""}
+              <div class="actor-body">
+                <span class="badge badge-warn">${p.type}</span>
+                <h3 style="margin-bottom:4px;">${p.title}</h3>
+                <p class="muted" style="margin:0;">${p.desc || ""}</p>
+              </div>
+            </div>
+          `).join("")
+        : `<p class="muted">Henüz ek proje veya ders videosu eklenmedi.</p>`;
+
+      if (isAdminLoggedIn) {
+        const liveAlertBox = document.getElementById("adminLiveAlertBox");
+        if (pendingApps.length > 0) {
+          liveAlertBox.innerHTML = `
+            <div class="notif-banner">
+              <div>
+                <strong>Bildirim:</strong> İncelenmeyi bekleyen <strong>${pendingApps.length}</strong> yeni oyunculuk başvurusu var!
+              </div>
+              <span class="badge badge-warn">Yeni Başvuru</span>
+            </div>
+          `;
+        } else {
+          liveAlertBox.innerHTML = `
+            <div class="alert" style="margin-top:0;margin-bottom:14px;">
+              Tüm başvurular incelendi. Yeni başvuru geldiğinde burada bildirim olarak görünür.
+            </div>
+          `;
+        }
+
+        const activeAdmEl = document.activeElement;
+        const isEditingActorFields = Boolean(
+          activeAdmEl &&
+          activeAdmEl.closest &&
+          activeAdmEl.closest("#adminActingList") &&
+          (activeAdmEl.tagName === "INPUT" || activeAdmEl.tagName === "TEXTAREA")
+        );
+
+        if (!isEditingActorFields) {
+          const savedCodes = {};
+          const savedPasses = {};
+          document.querySelectorAll('#adminActingList input[id^="codeInput_"]').forEach(inp => {
+            savedCodes[inp.id.replace("codeInput_", "")] = inp.value;
+          });
+          document.querySelectorAll('#adminActingList input[id^="passInput_"]').forEach(inp => {
+            savedPasses[inp.id.replace("passInput_", "")] = inp.value;
+          });
+
+          document.getElementById("adminActingList").innerHTML = state.actingApps.length
+            ? state.actingApps.map((a, idx) => {
+                const curCode = Object.prototype.hasOwnProperty.call(savedCodes, a.id)
+                  ? savedCodes[a.id]
+                  : (a.actorCode || "");
+                const curPass = Object.prototype.hasOwnProperty.call(savedPasses, a.id)
+                  ? savedPasses[a.id]
+                  : (a.pass || "");
+                return `
+                <div class="item-row">
+                  <span class="badge ${a.status === "Onaylandı" ? "badge-ok" : "badge-warn"}">${a.status === "Bekliyor" ? "Yeni Bildirim • Bekliyor" : a.status}</span>
+                  <strong>${a.name}</strong> (Yaş: ${a.age}, ${a.city}) • <span class="muted">${a.createdAt || ""}</span>
+                  <div class="muted">TC Kimlik: ${a.tc || "-"} • E-posta: ${a.email || "-"} • Tel: ${a.phone}</div>
+                  <div class="muted">Oyuncu No: ${a.actorCode || "Henüz verilmedi"} • Şifre: ${a.pass || "Henüz verilmedi"} • ${a.bio || ""}</div>
+                  <div class="photos-pair" style="max-width:340px;margin-top:8px;">
+                    ${a.photo1 ? `<img src="${a.photo1}" alt="Foto 1" />` : ""}
+                    ${a.photo2 ? `<img src="${a.photo2}" alt="Foto 2" />` : ""}
+                  </div>
+                  <div class="two-col" style="margin-top:10px;">
+                    <div>
+                      <label style="margin-top:0;">Oyuncu Numarası Ver</label>
+                      <input type="text" id="codeInput_${a.id}" value="${curCode}" autocomplete="off" placeholder="İstediğin oyuncu numarasını yaz" oninput="draftActorField('${a.id}', 'actorCode', this.value)" />
+                    </div>
+                    <div>
+                      <label style="margin-top:0;">Oyuncu Giriş Şifresi Ver</label>
+                      <input type="text" id="passInput_${a.id}" value="${curPass}" autocomplete="new-password" placeholder="İstediğin şifreyi yaz" oninput="draftActorField('${a.id}', 'pass', this.value)" />
+                    </div>
+                  </div>
+                  <button class="btn btn-ok" onclick="assignActorCodePassAndApprove('${a.id}', ${idx})">No &amp; Şifre Ver, Onayla</button>
+                  <button class="btn btn-sec" onclick="setActingStatus('${a.id}', 'Reddedildi')">Reddet</button>
+                  <button class="btn btn-del" onclick="deleteActing('${a.id}')">Sil</button>
+                </div>
+              `;
+              }).join("")
+            : `<p class="muted">Oyuncu başvurusu yok.</p>`;
+        }
+
+        const sel = document.getElementById("offerActorSelect");
+        const prevVal = sel.value;
+        sel.innerHTML = state.actingApps.length
+          ? state.actingApps.map(a => `<option value="${a.id}">${a.actorCode ? a.actorCode + " - " : ""}${a.name} (${a.status})</option>`).join("")
+          : `<option value="">Kayıtlı oyuncu bulunmuyor</option>`;
+        if (prevVal) sel.value = prevVal;
+
+        document.getElementById("adminOffersList").innerHTML = state.offers.length
+          ? state.offers.map(o => `
+              <div class="item-row">
+                <span class="badge badge-ok">${o.actorCode || "Oyuncu"}</span>
+                <strong>${o.actorName}</strong> → <strong>${o.title}</strong>
+                <p style="margin:6px 0 4px;">${o.desc || ""}</p>
+                <div class="muted">${o.createdAt || ""}</div>
+                <button class="btn btn-del" onclick="deleteOffer('${o.id}')">Teklifi Sil</button>
+              </div>
+            `).join("")
+          : `<p class="muted">Henüz iş teklifi gönderilmedi.</p>`;
+
+        document.getElementById("adminProjectsList").innerHTML = state.projects.length
+          ? state.projects.map(p => `
+              <div class="item-row">
+                <span class="badge badge-warn">${p.type}</span>
+                <strong>${p.title}</strong>
+                <div class="muted">${p.desc || ""}</div>
+                <button class="btn btn-del" onclick="deleteProject('${p.id}')">Sil</button>
+              </div>
+            `).join("")
+          : `<p class="muted">Henüz proje veya ders eklenmedi.</p>`;
+      }
+    }
+
+    loadLocal();
+    renderAll();
+    syncData();
+    setInterval(syncData, 5000);
+  </script>
+</body>
+</html>
